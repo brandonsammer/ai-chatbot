@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI Чат-бот">
+  <rect width="64" height="64" rx="15" fill="#07123C"/>
+  <path d="M32 7.5 50.5 18v21L32 49.5 13.5 39V18Z" fill="none" stroke="#FFB020" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse cx="21.5" cy="21.5" rx="7.2" ry="4.1" transform="rotate(-34 21.5 21.5)" fill="#F6EEDC" stroke="#FFB020" stroke-width="1.3"/>
+  <ellipse cx="42.5" cy="21.5" rx="7.2" ry="4.1" transform="rotate(34 42.5 21.5)" fill="#F6EEDC" stroke="#FFB020" stroke-width="1.3"/>
+  <ellipse cx="32" cy="33" rx="8.8" ry="10.4" fill="#FFB020"/>
+  <path d="M23.6 30.4h16.8M23.2 36.2h17.6" stroke="#07123C" stroke-width="2.7" stroke-linecap="round"/>
+  <circle cx="28.6" cy="27" r="1.5" fill="#07123C"/>
+  <circle cx="35.4" cy="27" r="1.5" fill="#07123C"/>
+</svg>

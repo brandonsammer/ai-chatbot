@@ -1,0 +1,17 @@
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and local tooling
+node_modules/
+.vercel/
+.wrangler/
+
+# Logs, caches, OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

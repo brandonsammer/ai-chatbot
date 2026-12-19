@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Чат-бот — помощник, который видит твой экран</title>
+  <meta name="description" content="AI Чат-бот смотрит на экран iPhone, решает тесты и задачи и отвечает тепло и точно. Скриншот, Safari или «Поделиться» — помощь в два касания.">
+  <link rel="canonical" href="/">
+  <meta name="theme-color" content="#07123C">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Чат-бот">
+  <meta property="og:title" content="AI Чат-бот — сними, спроси, готово">
+  <meta property="og:description" content="Помощник для iPhone, который видит экран, решает тесты и задачи и отвечает как друг. Скоро в App Store.">
+  <meta property="og:image" content="/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Чат-бот — пчёлка-бот, AI-помощник на медовом фоне">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Чат-бот — сними, спроси, готово">
+  <meta name="twitter:description" content="Помощник для iPhone, который видит экран, решает тесты и задачи и отвечает как друг.">
+  <meta name="twitter:image" content="/assets/og.png">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/GolosText-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/mascot.webp" as="image">
+  <link rel="preload" href="assets/avatar.webp" as="image">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('is-shot');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Что такое AI Чат-бот?","acceptedAnswer":{"@type":"Answer","text":"Помощник для iPhone, который смотрит на экран и отвечает на вопросы по тестам, задачам и тексту. Внутри — AI-модель, которую выбирает пользователь, снаружи — пчёлка-бот с характером."}},
+      {"@type":"Question","name":"Он правда решает тесты?","acceptedAnswer":{"@type":"Answer","text":"Да, если видит условие: на скриншоте, фото или странице Safari. Как и любая AI-модель, он может ошибаться, поэтому важные ответы лучше проверять."}},
+      {"@type":"Question","name":"Куда уходят мои скриншоты?","acceptedAnswer":{"@type":"Answer","text":"Только к AI-провайдеру, которого подключил пользователь, и только когда он сам нажимает «Спросить». Приложение не собирает аналитику и не передаёт данные третьим лицам."}},
+      {"@type":"Question","name":"Когда выйдет приложение?","acceptedAnswer":{"@type":"Answer","text":"Приложение готовится к бете в TestFlight. Ссылка появится здесь, когда бета откроется."}},
+      {"@type":"Question","name":"Сколько стоит?","acceptedAnswer":{"@type":"Answer","text":"Подписки нет: запросы идут через AI-провайдера пользователя и оплачиваются по его тарифу. Настройки — в приложении."}}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.2c0 4.3-2.8 7.8-7 9.3-4.2-1.5-7-5-7-9.3V6.5z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.5 2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></symbol>
+    <symbol id="i-finger" viewBox="0 0 24 24"><path d="M9 11V6.5a2 2 0 1 1 4 0V11M13 11V5.5a2 2 0 1 1 4 0V13"/><path d="M17 10.5a2 2 0 1 1 4 0V15a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4 15.2a2.1 2.1 0 0 1 3.2-2.7L9 15"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.6h-4.6"/></symbol>
+  </svg>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#top" aria-label="AI Чат-бот, на главную">
+      <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4.5 40.5 14v20L24 43.5 7.5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="27" rx="7" ry="8.2" fill="currentColor"/>
+        <path d="M17.8 24.2h12.4M17.4 29h13.2" stroke="#07123C" stroke-width="2.1" stroke-linecap="round"/>
+        <ellipse cx="16.6" cy="16.8" rx="6" ry="3.4" transform="rotate(-34 16.6 16.8)" fill="#F6EEDC" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="31.4" cy="16.8" rx="6" ry="3.4" transform="rotate(34 31.4 16.8)" fill="#F6EEDC" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M21.2 19.6c-1-2.4-2.4-3.6-4.2-4.3M26.8 19.6c1-2.4 2.4-3.6 4.2-4.3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="logo__word">AI Чат-бот</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Разделы сайта">
+      <a href="#screen">Экран</a>
+      <a href="#safari">Safari</a>
+      <a href="#share">Поделиться</a>
+      <a href="#how">Как работает</a>
+      <a href="#demo">Демо</a>
+      <a href="chat">Чат</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--honey btn--sm" href="#demo">Попробовать демо</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true" inert>
+    <div class="menu__top">
+      <span class="logo__word">AI Чат-бот</span>
+      <button class="menu__close" id="menuClose" type="button" aria-label="Закрыть меню">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav class="menu__links" aria-label="Мобильное меню">
+      <a href="#screen"><span>Снимок</span><small>Один кадр — весь контекст</small></a>
+      <a href="#safari"><span>Safari</span><small>Ответ поверх страницы</small></a>
+      <a href="#share"><span>Поделиться</span><small>Из любого приложения</small></a>
+      <a href="#how"><span>Как работает</span><small>Три движения</small></a>
+      <a href="#demo"><span>Демо</span><small>Попробовать здесь</small></a>
+      <a href="chat"><span>Чат</span><small>Текст, фото и файлы</small></a>
+      <a href="#faq"><span>Вопросы</span><small>Коротко о главном</small></a>
+    </nav>
+    <p class="menu__note">iPhone, iOS 17+. Скоро в App Store.</p>
+  </div>
+
+  <main id="main">
+    <section class="hero scene scene--hero" id="top" data-scene="hero">
+      <div class="scene__bg" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow intro intro--1"><span class="eyebrow__dot"></span> ИИ-помощник для iPhone</p>
+          <h1 class="hero__title" aria-label="Сними. Спроси. Готово.">
+            <span class="line intro intro--2"><span>Сними.</span></span>
+            <span class="line line--outline intro intro--3" aria-hidden="true"><span>Спроси.</span></span>
+            <span class="line line--honey intro intro--4" aria-hidden="true"><span>Готово.</span></span>
+          </h1>
+          <p class="lede intro intro--5">AI Чат-бот видит твой экран, решает тесты и задачи и отвечает по-человечески тепло. Скриншот, Safari или «Поделиться» — помощь в два касания.</p>
+          <div class="actions intro intro--6">
+            <a class="btn btn--honey btn--lg" href="#demo">Попробовать демо <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="#how">Как это работает</a>
+          </div>
+          <p class="hero__meta intro intro--7"><span class="live-dot"></span> iPhone, iOS 17+. Скоро в App Store.</p>
+        </div>
+      </div>
+
+      <div class="hero__floaters" aria-hidden="true">
+        <div class="float float--a">
+          <span class="float__icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <span><strong>Скриншот</strong><small>фото или камера</small></span>
+        </div>
+        <div class="float float--b">
+          <span class="float__icon"><svg class="icon"><use href="#i-compass"/></svg></span>
+          <span><strong>Safari</strong><small>ответ поверх страницы</small></span>
+        </div>
+        <div class="float float--c">
+          <span class="float__icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <span><strong>0 трекеров</strong><small>приватность по умолчанию</small></span>
+        </div>
+      </div>
+
+      <div class="hero__scroll" aria-hidden="true">
+        <span>Листай, AI-бот летит</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+
+      <div class="ribbon" aria-hidden="true">
+        <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice">
+          <path id="ribbonPath" d="M-140 198 C 230 54 560 268 880 168 S 1290 68 1580 132" fill="none" stroke="#F6EEDC" stroke-width="180"/>
+          <text class="ribbon__text"><textPath href="#ribbonPath" id="ribbonText" startOffset="0">СПРОСИ AI-БОТА — СНИМИ ЭКРАН — ПОЛУЧИ ОТВЕТ — СПРОСИ AI-БОТА — СНИМИ ЭКРАН — ПОЛУЧИ ОТВЕТ — СПРОСИ AI-БОТА — СНИМИ ЭКРАН — ПОЛУЧИ ОТВЕТ — СПРОСИ AI-БОТА — СНИМИ ЭКРАН — ПОЛУЧИ ОТВЕТ — СПРОСИ AI-БОТА — СНИМИ ЭКРАН — ПОЛУЧИ ОТВЕТ —</textPath></text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="scene scene--scan scene--right" id="screen" data-scene="scan">
+      <div class="scene__bg" aria-hidden="true"></div>
+      <div class="scene__inner">
+        <div class="copy reveal">
+          <p class="kicker">Снимок</p>
+          <h2>Один снимок.<br>Весь контекст.</h2>
+          <p class="copy__text">Не нужно перепечатывать условие. Покажи скриншот, фото или экран камеры — AI-бот прочитает задачу и поймёт, что от тебя хотят.</p>
+          <ul class="chips" aria-label="Источники изображения">
+            <li class="chips__item">Скриншот</li>
+            <li class="chips__item">Фото</li>
+            <li class="chips__item">Камера</li>
+            <li class="chips__item">Буфер обмена</li>
+          </ul>
+          <p class="copy__note">Можно добавить вопрос словами: «реши подробно» или «только ответ».</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--safari" id="safari" data-scene="safari">
+      <div class="scene__bg" aria-hidden="true"></div>
+      <div class="scene__inner">
+        <div class="copy reveal">
+          <p class="kicker">Safari</p>
+          <h2>Помощь не уводит<br>со страницы.</h2>
+          <p class="copy__text">Расширение для Safari снимает видимую вкладку и показывает ответ поверх сайта. Онлайн-тест, форма или задание — AI-бот рядом, пока ты не закроешь попап.</p>
+          <ul class="chips" aria-label="Возможности расширения Safari">
+            <li class="chips__item">Видимая вкладка</li>
+            <li class="chips__item">Ответ поверх</li>
+            <li class="chips__item">Без копирования</li>
+          </ul>
+          <p class="copy__note">Работает по нажатию: никакого фонового чтения вкладок.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--share scene--right" id="share" data-scene="share">
+      <div class="scene__bg" aria-hidden="true"></div>
+      <div class="scene__inner">
+        <div class="copy reveal">
+          <p class="kicker">Поделиться</p>
+          <h2>Из любого приложения.<br>В два касания.</h2>
+          <p class="copy__text">Скриншот → «Поделиться» → AI Чат-бот. Или запусти анализ двойным касанием задней панели. Без переключений, буфера и танцев с файлами.</p>
+          <ul class="chips" aria-label="Способы запуска">
+            <li class="chips__item">Share Sheet</li>
+            <li class="chips__item">Касание задней панели</li>
+            <li class="chips__item">Команды</li>
+          </ul>
+          <p class="copy__note">Ответ появится в приложении и истории — можно вернуться к нему позже.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="how" data-scene="how">
+      <svg class="band-wave band-wave--top" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 140V86C160 34 320 26 470 66s286 52 430 12 330-78 540-20v82H0Z" fill="#F6EEDC"/>
+      </svg>
+      <div class="band__inner">
+        <div class="band__copy reveal">
+          <p class="kicker kicker--ink">Как это работает</p>
+          <h2>Три движения —<br>и ответ у тебя.</h2>
+          <ol class="steps">
+            <li class="step">
+              <span class="step__num">1</span>
+              <div><h3>Сними</h3><p>Скриншот, фото или камера. Даже буфер обмена подойдёт.</p></div>
+            </li>
+            <li class="step">
+              <span class="step__num">2</span>
+              <div><h3>Спроси</h3><p>Напиши, что нужно, или оставь вопрос пустым: AI-бот разберётся по контексту.</p></div>
+            </li>
+            <li class="step">
+              <span class="step__num">3</span>
+              <div><h3>Получи</h3><p>Ответ в приложении, попапе Safari или истории. Формат — квиз, подробно или кратко.</p></div>
+            </li>
+          </ol>
+          <div class="stats">
+            <div class="stat"><strong>3</strong><span>способа спросить: приложение, Safari, «Поделиться»</span></div>
+            <div class="stat"><strong>0</strong><span>трекеров и рекламной аналитики</span></div>
+            <div class="stat"><strong>17+</strong><span>iOS на iPhone, который уже в кармане</span></div>
+          </div>
+          <p class="band__note">Свой AI-провайдер и ключ — в настройках. Данные уходят только по твоему запросу.</p>
+        </div>
+      </div>
+      <svg class="band-wave band-wave--bottom" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0h1440v70c-240-50-420-46-580-6s-340 68-520 28S120 30 0 74Z" fill="#F6EEDC"/>
+      </svg>
+    </section>
+
+    <section class="scene scene--demo" id="demo" data-scene="demo">
+      <div class="scene__bg" aria-hidden="true"></div>
+      <div class="scene__inner scene__inner--demo">
+        <div class="copy copy--demo reveal">
+          <p class="kicker">Демо</p>
+          <h2>Спроси меня.<br>Прямо здесь.</h2>
+          <p class="copy__text">Выбери пример или напиши свой вопрос — и посмотри, как AI-бот отвечает. Это демо интерфейса: ответы готовятся на сайте, запросы никуда не уходят.</p>
+          <form class="demo-ask" id="demoAsk" novalidate>
+            <label class="sr-only" for="demoInput">Свой вопрос</label>
+            <input class="demo-ask__input" id="demoInput" type="text" name="q" placeholder="Напиши свой вопрос…" maxlength="120" autocomplete="off" enterkeyhint="send">
+            <button class="demo-ask__send" type="submit" aria-label="Спросить">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </form>
+          <div class="demo-chips" role="group" aria-label="Примеры вопросов">
+            <button class="demo-chip is-active" type="button" data-demo="equation" aria-pressed="true">Уравнение</button>
+            <button class="demo-chip" type="button" data-demo="biology" aria-pressed="false">Биология</button>
+            <button class="demo-chip" type="button" data-demo="translate" aria-pressed="false">Перевод</button>
+            <button class="demo-chip" type="button" data-demo="photo" aria-pressed="false">Скриншот</button>
+          </div>
+          <div class="demo__links">
+            <p class="demo__hint">Без API и регистрации. Демо отвечает на примеры и простые вопросы, а в чате отвечает настоящий AI.</p>
+            <a class="demo__chat-link" href="chat">Открыть чат с файлами <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+
+          <div class="answer-sheet" id="answerSheet" aria-live="polite">
+            <div class="answer-sheet__head">
+              <img class="avatar" src="assets/avatar.webp" alt="" width="40" height="40">
+              <div class="answer-sheet__who"><strong>AI Чат-бот ответил:</strong><span>сейчас</span></div>
+              <span class="tag tag--honey">демо</span>
+            </div>
+            <p class="answer-sheet__q" id="demoQuestion">Реши: x² − 5x + 6 = 0</p>
+            <div class="answer-sheet__body" id="demoAnswer">
+              <p class="ans-line"><strong>Ответ:</strong> x₁ = 2, x₂ = 3.</p>
+              <p class="ans-line">По теореме Виета сумма корней равна 5, произведение — 6. Подходят 2 и 3. Проверка: 4 − 10 + 6 = 0.</p>
+              <p class="ans-line bee-line">Два корня, ноль сомнений 🐝</p>
+            </div>
+            <div class="answer-sheet__thinking" id="demoThinking" hidden><span></span><span></span><span></span> AI-бот думает…</div>
+            <div class="answer-sheet__foot">
+              <span>AI Чат-бот · демо</span>
+              <button class="copy-btn" id="copyAnswer" type="button" aria-label="Скопировать ответ">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Копировать</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" data-scene="faq">
+      <div class="faq__inner">
+        <div class="faq__head reveal">
+          <p class="kicker">Вопросы</p>
+          <h2>Коротко<br>о главном.</h2>
+          <p class="copy__text">Собрали то, что спрашивают чаще всего. Если чего-то не хватает — попробуй демо выше.</p>
+          <a class="faq__link" href="#demo"><img src="assets/avatar.webp" alt="" width="32" height="32"> Спросить в демо</a>
+        </div>
+        <div class="faq__list reveal">
+          <details open>
+            <summary>Что такое AI Чат-бот?</summary>
+            <div class="faq__answer"><p>Помощник для iPhone, который смотрит на экран и отвечает на вопросы по тестам, задачам и тексту. Внутри — AI-модель, которую ты выбираешь, снаружи — пчёлка-бот с характером.</p></div>
+          </details>
+          <details>
+            <summary>Он правда решает тесты?</summary>
+            <div class="faq__answer"><p>Да, если видит условие: на скриншоте, фото или странице Safari. Как и любая AI-модель, он может ошибаться, поэтому важные ответы лучше проверять.</p></div>
+          </details>
+          <details>
+            <summary>Куда уходят мои скриншоты?</summary>
+            <div class="faq__answer"><p>Только к AI-провайдеру, которого ты подключил, и только когда ты сам нажимаешь «Спросить». Приложение не собирает аналитику и не передаёт данные третьим лицам.</p></div>
+          </details>
+          <details>
+            <summary>Когда выйдет приложение?</summary>
+            <div class="faq__answer"><p>Сейчас приложение готовится к бете в TestFlight. Ссылка появится здесь, когда бета откроется. Демо на сайте уже работает.</p></div>
+          </details>
+          <details>
+            <summary>Сколько стоит?</summary>
+            <div class="faq__answer"><p>Подписки нет: запросы идут через твоего AI-провайдера и оплачиваются по его тарифу. Настройки — в приложении.</p></div>
+          </details>
+          <details>
+            <summary>Это только для iPhone?</summary>
+            <div class="faq__answer"><p>Да, приложение и расширения рассчитаны на iOS 17+. Версии для Mac пока нет.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="soon" data-scene="final">
+      <div class="final__word" aria-hidden="true">AI ЧАТ-БОТ</div>
+      <div class="final__inner">
+        <div class="final__copy reveal">
+          <p class="kicker">Скоро</p>
+          <h2>AI-бот<br>уже летит.</h2>
+          <p class="copy__text">Скоро в App Store — с расширением Safari, Share Sheet и историей ответов. А пока потрогай демо: оно работает прямо в браузере.</p>
+          <div class="actions">
+            <a class="btn btn--honey btn--lg" href="#demo">Попробовать демо <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost btn--lg" href="#top">В начало <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+          <p class="final__meta"><span class="live-dot"></span> iPhone, iOS 17+. TestFlight готовится.</p>
+        </div>
+        <div class="final__mascot reveal">
+          <div class="mascot-stage">
+            <div class="mascot-stage__glow" aria-hidden="true"></div>
+            <img src="assets/mascot.webp" alt="Маскот AI Чат-бота — робот-пчёлка" width="1024" height="742">
+            <span class="sticker sticker--a">пчёлка</span>
+            <span class="sticker sticker--b">помощник</span>
+          </div>
+          <p class="mascot-caption">Да, он пчёлка. Да, он бот.<br>Да, решает тесты.</p>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div class="footer__top">
+          <a class="logo logo--footer" href="#top" aria-label="AI Чат-бот, на главную">
+            <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 4.5 40.5 14v20L24 43.5 7.5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              <ellipse cx="24" cy="27" rx="7" ry="8.2" fill="currentColor"/>
+              <path d="M17.8 24.2h12.4M17.4 29h13.2" stroke="#07123C" stroke-width="2.1" stroke-linecap="round"/>
+              <ellipse cx="16.6" cy="16.8" rx="6" ry="3.4" transform="rotate(-34 16.6 16.8)" fill="#F6EEDC" stroke="currentColor" stroke-width="1.5"/>
+              <ellipse cx="31.4" cy="16.8" rx="6" ry="3.4" transform="rotate(34 31.4 16.8)" fill="#F6EEDC" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span class="logo__word">AI Чат-бот</span>
+          </a>
+          <nav class="footer__links" aria-label="Ссылки в подвале">
+            <a href="#screen">Что умеет</a>
+            <a href="#how">Как работает</a>
+            <a href="#demo">Демо</a>
+            <a href="chat">Чат</a>
+            <a href="#faq">Вопросы</a>
+            <a href="privacy.html">Конфиденциальность</a>
+          </nav>
+        </div>
+        <div class="footer__bottom">
+          <p>© 2026 AI Чат-бот. Сделано с мёдом и уважением к твоему экрану.</p>
+          <p>AI может ошибаться. Проверяй важные ответы.</p>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <div class="phone-layer" id="phoneLayer" aria-hidden="true">
+    <div class="phone-stage" id="phoneStage">
+      <div class="phone" id="phone" data-screen="answer">
+        <div class="phone__side phone__side--left"></div>
+        <div class="phone__side phone__side--right"></div>
+        <div class="phone__screen">
+          <div class="screens">
+
+            <section class="screen screen--app" data-name="answer">
+              <div class="sbar sbar--light">
+                <span>9:41</span>
+                <span class="sbar__icons">
+                  <svg viewBox="0 0 20 12"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 4h2v7H9zM13 1h2v10h-2z"/></svg>
+                  <svg viewBox="0 0 16 12"><path d="M8 10.4l1.5-1.6a2.2 2.2 0 0 0-3 0zM4.8 7l1 1.1a3.1 3.1 0 0 1 4.4 0L11.2 7a4.6 4.6 0 0 0-6.4 0zM2 4.1l1 1.1a7 7 0 0 1 10 0l1-1.1a8.6 8.6 0 0 0-12 0z"/></svg>
+                  <svg viewBox="0 0 26 12"><rect x="1" y="2.5" width="21" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="4" width="17" height="4" rx="1"/><path d="M23.4 5v2a2 2 0 0 0 0-2z"/></svg>
+                </span>
+              </div>
+              <div class="app-head">
+                <span class="app-id">
+                  <img class="avatar" src="assets/avatar.webp" alt="" width="30" height="30">
+                  <span><strong>AI Чат-бот</strong><small><i></i> онлайн</small></span>
+                </span>
+                <span class="app-more">···</span>
+              </div>
+              <div class="app-body">
+                <div class="bubble">Помоги с тестом по геометрии <span class="bubble__thumb"></span></div>
+                <div class="answer-card">
+                  <div class="answer-card__top">
+                    <img class="avatar" src="assets/avatar.webp" alt="" width="26" height="26">
+                    <span><strong>Ответ AI-бота</strong><small>сейчас</small></span>
+                    <span class="tag">Квиз</span>
+                  </div>
+                  <div class="answer-card__direct">Ответ: 24</div>
+                  <p>Треугольник прямоугольный: 6² + 8² = 10². Площадь = ½ · 6 · 8 = <strong>24</strong>.</p>
+                  <p class="bee-line">Пифагор бы гордился 🐝</p>
+                  <div class="answer-card__foot"><span>AI Чат-бот · ответ</span><span class="mini-actions"><svg class="icon"><use href="#i-copy"/></svg><svg class="icon"><use href="#i-share"/></svg></span></div>
+                </div>
+              </div>
+              <div class="composer"><span>Спросить AI-бота…</span><span class="composer__icons"><svg class="icon"><use href="#i-camera"/></svg><span class="mic"><svg class="icon"><use href="#i-mic"/></svg></span></span></div>
+              <div class="homebar"></div>
+            </section>
+
+            <section class="screen screen--scan" data-name="scan">
+              <div class="sbar sbar--light"><span>9:41</span><span class="sbar__icons"><svg viewBox="0 0 20 12"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 4h2v7H9zM13 1h2v10h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 10.4l1.5-1.6a2.2 2.2 0 0 0-3 0zM4.8 7l1 1.1a3.1 3.1 0 0 1 4.4 0L11.2 7a4.6 4.6 0 0 0-6.4 0zM2 4.1l1 1.1a7 7 0 0 1 10 0l1-1.1a8.6 8.6 0 0 0-12 0z"/></svg><svg viewBox="0 0 26 12"><rect x="1" y="2.5" width="21" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="4" width="17" height="4" rx="1"/><path d="M23.4 5v2a2 2 0 0 0 0-2z"/></svg></span></div>
+              <div class="camera-head"><span class="camera-x">×</span><strong>Снимок экрана</strong><span class="camera-flash"><svg class="icon"><use href="#i-bolt"/></svg></span></div>
+              <div class="camera-view">
+                <div class="scan-paper">
+                  <span class="paper__tag">Контрольная · 7/12</span>
+                  <strong>Найдите площадь треугольника</strong>
+                  <span class="paper__formula">a = 6 · b = 8 · c = 10</span>
+                  <span class="paper__lines"><i></i><i></i><i></i></span>
+                  <span class="paper__scribble"></span>
+                  <span class="paper__stamp">24</span>
+                </div>
+                <div class="scan-frame"></div>
+                <div class="scan-beam"></div>
+              </div>
+              <div class="scan-sheet">
+                <span class="sheet-grab"></span>
+                <p>Что нужно?</p>
+                <div class="scan-chips"><span class="is-on">Реши подробно</span><span>Только ответ</span></div>
+                <div class="scan-cta">Позвать AI-бота <span>🐝</span></div>
+              </div>
+              <div class="homebar"></div>
+            </section>
+
+            <section class="screen screen--safari" data-name="safari">
+              <div class="sbar sbar--dark"><span>9:41</span><span class="sbar__icons"><svg viewBox="0 0 20 12"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 4h2v7H9zM13 1h2v10h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 10.4l1.5-1.6a2.2 2.2 0 0 0-3 0zM4.8 7l1 1.1a3.1 3.1 0 0 1 4.4 0L11.2 7a4.6 4.6 0 0 0-6.4 0zM2 4.1l1 1.1a7 7 0 0 1 10 0l1-1.1a8.6 8.6 0 0 0-12 0z"/></svg><svg viewBox="0 0 26 12"><rect x="1" y="2.5" width="21" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="4" width="17" height="4" rx="1"/><path d="M23.4 5v2a2 2 0 0 0 0-2z"/></svg></span></div>
+              <div class="safari-top"><span class="safari-aa">aA</span><span class="safari-url">test.example/biology</span><span class="safari-reload">⟳</span></div>
+              <div class="web">
+                <div class="web__meta">Онлайн-тест · Биология</div>
+                <div class="web__progress"><i></i></div>
+                <div class="web__count">Вопрос 7 из 12</div>
+                <h3>Какой органоид отвечает за синтез белка в клетке?</h3>
+                <div class="option">Митохондрия</div>
+                <div class="option is-correct">Рибосома</div>
+                <div class="option">Аппарат Гольджи</div>
+                <div class="option">Лизосома</div>
+              </div>
+              <div class="web-dim"></div>
+              <div class="ext-pop">
+                <div class="ext-pop__head">
+                  <img class="avatar" src="assets/avatar.webp" alt="" width="32" height="32">
+                  <span class="ext-pop__name"><strong>AI Чат-бот</strong><small>Safari · расширение</small></span>
+                  <span class="ext-pop__close">×</span>
+                </div>
+                <div class="ext-pop__answer">Ответ: рибосома</div>
+                <p>Она собирает белок из аминокислот по инструкции мРНК. Остальные варианты отвечают за энергию, упаковку и переваривание.</p>
+                <div class="ext-pop__foot"><span>AI Чат-бот · Safari</span><span class="mini-btn">Копировать</span></div>
+              </div>
+              <div class="safari-bottom"><span>‹</span><span>›</span><span class="share-ico"><svg class="icon"><use href="#i-share"/></svg></span><span>▤</span></div>
+              <div class="homebar homebar--dark"></div>
+            </section>
+
+            <section class="screen screen--share" data-name="share">
+              <div class="sbar sbar--light"><span>9:41</span><span class="sbar__icons"><svg viewBox="0 0 20 12"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 4h2v7H9zM13 1h2v10h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 10.4l1.5-1.6a2.2 2.2 0 0 0-3 0zM4.8 7l1 1.1a3.1 3.1 0 0 1 4.4 0L11.2 7a4.6 4.6 0 0 0-6.4 0zM2 4.1l1 1.1a7 7 0 0 1 10 0l1-1.1a8.6 8.6 0 0 0-12 0z"/></svg><svg viewBox="0 0 26 12"><rect x="1" y="2.5" width="21" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="4" width="17" height="4" rx="1"/><path d="M23.4 5v2a2 2 0 0 0 0-2z"/></svg></span></div>
+              <div class="photos-head"><span>9:41</span><strong>Сегодня</strong><span class="photos-select">Выбрать</span></div>
+              <div class="photo-area">
+                <div class="photo-card">
+                  <div class="photo-paper">
+                    <span>Домашняя работа</span>
+                    <strong>3x + 7 = 22</strong>
+                    <i></i><i></i><i></i>
+                    <b>x = 5</b>
+                  </div>
+                  <span class="photo-pen"></span>
+                </div>
+              </div>
+              <div class="share-sheet">
+                <span class="sheet-grab"></span>
+                <div class="share-file">
+                  <span class="share-thumb"><span>3x + 7 = 22</span></span>
+                  <span class="share-file__meta"><strong>IMG_2048.PNG</strong><small>Скриншот · сейчас</small></span>
+                  <span class="share-add">Добавить подпись</span>
+                </div>
+                <div class="share-apps">
+                  <span class="share-app"><i class="app-ico app-ico--air">⌁</i><small>AirDrop</small></span>
+                  <span class="share-app"><i class="app-ico app-ico--msg">●</i><small>Сообщения</small></span>
+                  <span class="share-app"><i class="app-ico app-ico--mail">✉</i><small>Почта</small></span>
+                  <span class="share-app is-target"><img src="assets/avatar.webp" alt=""><small>AI-бот</small></span>
+                  <span class="share-app"><i class="app-ico app-ico--more">···</i><small>Ещё</small></span>
+                </div>
+                <div class="share-actions"><span>Скопировать</span><span>Сохранить в Файлы</span><span>Добавить в альбом</span></div>
+              </div>
+              <div class="homebar"></div>
+            </section>
+
+            <section class="screen screen--app screen--demo" data-name="demo">
+              <div class="sbar sbar--light"><span>9:41</span><span class="sbar__icons"><svg viewBox="0 0 20 12"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 4h2v7H9zM13 1h2v10h-2z"/></svg><svg viewBox="0 0 16 12"><path d="M8 10.4l1.5-1.6a2.2 2.2 0 0 0-3 0zM4.8 7l1 1.1a3.1 3.1 0 0 1 4.4 0L11.2 7a4.6 4.6 0 0 0-6.4 0zM2 4.1l1 1.1a7 7 0 0 1 10 0l1-1.1a8.6 8.6 0 0 0-12 0z"/></svg><svg viewBox="0 0 26 12"><rect x="1" y="2.5" width="21" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="4" width="17" height="4" rx="1"/><path d="M23.4 5v2a2 2 0 0 0 0-2z"/></svg></span></div>
+              <div class="app-head">
+                <span class="app-id">
+                  <img class="avatar" src="assets/avatar.webp" alt="" width="30" height="30">
+                  <span><strong>AI Чат-бот</strong><small><i></i> демо</small></span>
+                </span>
+                <span class="app-more">···</span>
+              </div>
+              <div class="app-body">
+                <div class="bubble" id="phoneQ">Реши: x² − 5x + 6 = 0</div>
+                <div class="answer-card">
+                  <div class="answer-card__top">
+                    <img class="avatar" src="assets/avatar.webp" alt="" width="26" height="26">
+                    <span><strong>Ответ AI-бота</strong><small>сейчас</small></span>
+                    <span class="tag">демо</span>
+                  </div>
+                  <div class="answer-card__direct" id="phoneA">Ответ: x₁ = 2, x₂ = 3</div>
+                  <p id="phoneNote">По теореме Виета корни 2 и 3. Проверка сходится.</p>
+                  <p class="bee-line">Два корня, ноль сомнений 🐝</p>
+                  <div class="answer-card__foot"><span>AI Чат-бот · демо</span><span class="mini-actions"><svg class="icon"><use href="#i-copy"/></svg><svg class="icon"><use href="#i-share"/></svg></span></div>
+                </div>
+              </div>
+              <div class="composer"><span>Спросить AI-бота…</span><span class="composer__icons"><svg class="icon"><use href="#i-camera"/></svg><span class="mic"><svg class="icon"><use href="#i-mic"/></svg></span></span></div>
+              <div class="homebar"></div>
+            </section>
+
+          </div>
+          <div class="island"></div>
+          <div class="phone__glare"></div>
+        </div>
+      </div>
+      <div class="drag-hint" id="dragHint">
+        <svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>
+        <span>Покрути</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>

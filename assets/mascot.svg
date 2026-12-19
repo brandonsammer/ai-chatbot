@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 742" width="1024" height="742">
+  <defs>
+    <linearGradient id="honeyHead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD566"/>
+      <stop offset="55%" stop-color="#FFB52E"/>
+      <stop offset="100%" stop-color="#FF9A12"/>
+    </linearGradient>
+    <linearGradient id="honeyBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD15C"/>
+      <stop offset="60%" stop-color="#FFB020"/>
+      <stop offset="100%" stop-color="#F08C00"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1C58"/>
+      <stop offset="100%" stop-color="#050D2E"/>
+    </linearGradient>
+    <linearGradient id="eyeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFDD7A"/>
+      <stop offset="100%" stop-color="#FFB020"/>
+    </linearGradient>
+    <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF8E8" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#FFD98A" stop-opacity="0.42"/>
+    </linearGradient>
+    <clipPath id="bodyClip">
+      <ellipse cx="695" cy="468" rx="204" ry="164"/>
+    </clipPath>
+  </defs>
+
+  <!-- wings -->
+  <g>
+    <g transform="translate(690 200) rotate(-24)">
+      <ellipse rx="212" ry="98" fill="url(#wingGrad)" stroke="#F6EEDC" stroke-width="6" stroke-opacity="0.9"/>
+      <path d="M-190 0 H190 M-120 -34 Q -20 -10 150 -50 M-110 36 Q 0 10 170 44" fill="none" stroke="#E0A63C" stroke-width="5" stroke-opacity="0.45" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(800 300) rotate(7)">
+      <ellipse rx="176" ry="80" fill="url(#wingGrad)" opacity="0.9" stroke="#F6EEDC" stroke-width="6" stroke-opacity="0.82"/>
+      <path d="M-156 0 H156 M-96 -26 Q 0 -8 126 -38 M-90 28 Q 10 8 140 34" fill="none" stroke="#E0A63C" stroke-width="5" stroke-opacity="0.4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- legs -->
+  <g fill="none" stroke="#0B1A4E" stroke-width="24" stroke-linecap="round">
+    <path d="M604 592 Q 588 644 552 660"/>
+    <path d="M700 620 Q 696 668 668 694"/>
+    <path d="M792 602 Q 806 650 842 664"/>
+  </g>
+  <g fill="#FFB020" stroke="#0B1A4E" stroke-width="9">
+    <circle cx="544" cy="662" r="16"/>
+    <circle cx="662" cy="698" r="16"/>
+    <circle cx="850" cy="666" r="16"/>
+  </g>
+
+  <!-- stinger -->
+  <path d="M878 450 L940 470 L878 492 Z" fill="#0B1A4E" stroke="#0B1A4E" stroke-width="12" stroke-linejoin="round"/>
+
+  <!-- abdomen -->
+  <ellipse cx="695" cy="468" rx="204" ry="164" fill="url(#honeyBody)" stroke="#0B1A4E" stroke-width="10"/>
+  <g clip-path="url(#bodyClip)" fill="none" stroke="#0B1A4E" stroke-width="42">
+    <path d="M620 296 Q 672 468 610 648"/>
+    <path d="M712 286 Q 776 468 706 656"/>
+    <path d="M806 304 Q 858 468 802 640"/>
+  </g>
+
+  <!-- tail of the chat-bubble head -->
+  <path d="M238 500 L 176 622 Q 166 644 196 632 L 326 522 Z" fill="#F5930A" stroke="#0B1A4E" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- ears -->
+  <g fill="#F6EEDC" stroke="#0B1A4E" stroke-width="10">
+    <rect x="88" y="292" width="38" height="80" rx="19"/>
+    <rect x="554" y="292" width="38" height="80" rx="19"/>
+  </g>
+
+  <!-- antennae -->
+  <g fill="none" stroke="#F6EEDC" stroke-width="16" stroke-linecap="round">
+    <path d="M258 170 C 248 122 222 94 192 80"/>
+    <path d="M422 170 C 432 122 458 94 488 80"/>
+  </g>
+  <g stroke="#0B1A4E" stroke-width="10">
+    <circle cx="184" cy="76" r="24" fill="#FFB020"/>
+    <circle cx="496" cy="76" r="24" fill="#FFB020"/>
+  </g>
+  <circle cx="176" cy="67" r="7" fill="#FFE7A8"/>
+  <circle cx="488" cy="67" r="7" fill="#FFE7A8"/>
+
+  <!-- chat-bubble head -->
+  <rect x="130" y="155" width="420" height="356" rx="102" fill="url(#honeyHead)" stroke="#0B1A4E" stroke-width="10"/>
+  <path d="M160 262 C 168 205 214 172 268 168" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- screen face -->
+  <rect x="174" y="197" width="332" height="270" rx="66" fill="url(#screenGrad)" stroke="#0B1B54" stroke-width="6"/>
+  <!-- eyes -->
+  <rect x="236" y="262" width="62" height="78" rx="28" fill="url(#eyeGrad)"/>
+  <rect x="382" y="262" width="62" height="78" rx="28" fill="url(#eyeGrad)"/>
+  <circle cx="257" cy="284" r="11" fill="#FFF3D1" opacity="0.95"/>
+  <circle cx="403" cy="284" r="11" fill="#FFF3D1" opacity="0.95"/>
+  <!-- smile -->
+  <path d="M305 367 Q 340 396 375 367" fill="none" stroke="#FFB020" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- AI sparkles -->
+  <g fill="#F6EEDC">
+    <path d="M596 118 l9 25 25 9 -25 9 -9 25 -9 -25 -25 -9 25 -9 z"/>
+    <path d="M636 196 l5.5 15 15 5.5 -15 5.5 -5.5 15 -5.5 -15 -15 -5.5 15 -5.5 z" opacity="0.8"/>
+  </g>
+
+  <!-- small chat bubble accent -->
+  <g transform="translate(40 62)">
+    <path d="M46 70 L 32 112 Q 29 122 42 116 L 82 74 Z" fill="#F6EEDC"/>
+    <rect x="0" y="0" width="104" height="80" rx="26" fill="#F6EEDC"/>
+    <circle cx="31" cy="40" r="8" fill="#FFB020"/>
+    <circle cx="52" cy="40" r="8" fill="#FFB020"/>
+    <circle cx="73" cy="40" r="8" fill="#FFB020"/>
+  </g>
+</svg>

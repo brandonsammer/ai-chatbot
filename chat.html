@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Чат с AI-ботом — AI-помощник | AI Чат-бот</title>
+  <meta name="description" content="Напиши вопрос, прикрепи фото, PDF или текстовый файл — AI Чат-бот ответит. Бесплатно, без регистрации и без установки.">
+  <link rel="canonical" href="/chat">
+  <meta name="theme-color" content="#07123C">
+  <meta name="color-scheme" content="dark light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Чат-бот">
+  <meta property="og:title" content="Чат с AI-ботом — AI-помощник для текста, фото и файлов">
+  <meta property="og:description" content="Напиши вопрос, прикрепи фото, PDF или текстовый файл — AI-бот ответит и честно скажет, если чего-то не видно.">
+  <meta property="og:image" content="/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Чат-бот — пчёлка-бот, AI-помощник на медовом фоне">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Чат с AI-ботом — AI-помощник для текста, фото и файлов">
+  <meta name="twitter:description" content="Напиши вопрос, прикрепи фото, PDF или текстовый файл — AI-бот ответит и честно скажет, если чего-то не видно.">
+  <meta name="twitter:image" content="/assets/og.png">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/Unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/GolosText-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/mascot.webp" as="image">
+  <link rel="preload" href="/assets/avatar.webp" as="image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/chat.css">
+
+  <script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body class="chat-page">
+  <a class="skip-link" href="#chatLog">Перейти к чату</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17l4.8-4.6 3.4 3.1 3-2.8 4.8 4.6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 3v5.2c0 4.3-2.8 7.8-7 9.3-4.2-1.5-7-5-7-9.3V6.5z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M9 12.5l5.8-5.8a3.2 3.2 0 0 1 4.5 4.5l-7.7 7.7a5 5 0 0 1-7.1-7.1l7.4-7.4"/></symbol>
+  </svg>
+
+  <header class="chat-nav">
+    <a class="logo" href="/" aria-label="AI Чат-бот, на главную">
+      <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4.5 40.5 14v20L24 43.5 7.5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="27" rx="7" ry="8.2" fill="currentColor"/>
+        <path d="M17.8 24.2h12.4M17.4 29h13.2" stroke="#07123C" stroke-width="2.1" stroke-linecap="round"/>
+        <ellipse cx="16.6" cy="16.8" rx="6" ry="3.4" transform="rotate(-34 16.6 16.8)" fill="#F6EEDC" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="31.4" cy="16.8" rx="6" ry="3.4" transform="rotate(34 31.4 16.8)" fill="#F6EEDC" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M21.2 19.6c-1-2.4-2.4-3.6-4.2-4.3M26.8 19.6c1-2.4 2.4-3.6 4.2-4.3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="logo__word">AI Чат-бот</span>
+    </a>
+
+    <div class="chat-nav__side">
+      <span class="chat-nav__badge"><i class="chat-nav__dot"></i> AI-чат</span>
+      <a class="chat-nav__back" href="/" aria-label="На сайт">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        <span>На сайт</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="chat-shell">
+    <aside class="chat-aside" aria-label="О чате">
+      <div class="chat-aside__intro">
+        <div class="chat-mascot">
+          <span class="chat-mascot__glow" aria-hidden="true"></span>
+          <img src="/assets/mascot.webp" alt="Маскот AI Чат-бота — робот-пчёлка" width="1024" height="742">
+          <span class="chat-mascot__tag">AI</span>
+        </div>
+        <p class="kicker">Чат</p>
+        <p class="chat-aside__title">AI-бот<br>на связи.</p>
+        <p class="chat-aside__lead">Текст, фото и файлы в одном окне. Отвечает AI — и честно говорит, когда не уверен.</p>
+      </div>
+
+      <ul class="chat-abilities">
+        <li>
+          <span class="chat-abilities__ico"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+          <div><strong>Текст</strong><p>Объяснит, решит, переведёт — и признает, если не уверен.</p></div>
+        </li>
+        <li>
+          <span class="chat-abilities__ico"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg></span>
+          <div><strong>Фото</strong><p>Разберёт скриншот или фотографию и ответит по содержимому.</p></div>
+        </li>
+        <li>
+          <span class="chat-abilities__ico"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+          <div><strong>Файлы</strong><p>txt, md, csv, json и код — прочитает и учтёт в ответе.</p></div>
+        </li>
+        <li>
+          <span class="chat-abilities__ico"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span>
+          <div><strong>PDF</strong><p>Прочитает документ. Word и Excel пока не поддерживаются.</p></div>
+        </li>
+      </ul>
+
+      <div class="chat-privacy">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <p><strong>Сообщения уходят в AI-сервис</strong>, чтобы он ответил. История живёт до закрытия вкладки. <a href="/privacy.html#chat-demo">Подробнее</a></p>
+      </div>
+
+      <a class="chat-aside__link" href="/#demo">Демо на главной <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </aside>
+
+    <section class="chat-panel" id="chatPanel" aria-label="Чат с AI-ботом">
+      <h1 class="sr-only">Чат с AI-ботом</h1>
+      <div class="chat-drop" id="dropZone" hidden aria-hidden="true">
+        <span class="chat-drop__ico"><svg class="icon" aria-hidden="true"><use href="#i-paperclip"/></svg></span>
+        <strong>Отпусти файл</strong>
+        <span>Фото, PDF или текст — до 3 файлов</span>
+      </div>
+
+      <header class="chat-head">
+        <div class="chat-head__id">
+          <span class="chat-avatar">
+            <img src="/assets/avatar.webp" alt="" width="44" height="44">
+            <i aria-hidden="true"></i>
+          </span>
+          <div class="chat-head__who">
+            <strong>AI Чат-бот</strong>
+            <span><i aria-hidden="true"></i> AI на связи · может ошибаться</span>
+          </div>
+        </div>
+        <div class="chat-head__actions">
+          <span class="tag tag--honey chat-head__tag">AI</span>
+          <button class="chat-icon-btn" id="clearChat" type="button" aria-label="Очистить чат" title="Очистить чат">
+            <svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions" aria-label="Сообщения чата" tabindex="0">
+        <noscript><p class="chat-noscript">Включи JavaScript, чтобы пользоваться чатом.</p></noscript>
+      </div>
+
+      <form class="chat-composer" id="composer" novalidate>
+        <div class="chat-composer__attachments" id="attachments" hidden></div>
+        <div class="chat-composer__box">
+          <div class="chat-composer__tools">
+            <button class="chat-composer__tool" id="photoBtn" type="button" aria-label="Прикрепить фото" title="Прикрепить фото">
+              <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+            </button>
+            <button class="chat-composer__tool" id="fileBtn" type="button" aria-label="Прикрепить файл" title="Прикрепить файл">
+              <svg class="icon" aria-hidden="true"><use href="#i-paperclip"/></svg>
+            </button>
+            <input id="photoInput" type="file" accept="image/*" multiple hidden>
+            <input id="fileInput" type="file" multiple hidden>
+          </div>
+          <label class="sr-only" for="chatInput">Сообщение</label>
+          <textarea id="chatInput" name="message" rows="1" maxlength="2000" placeholder="Напиши сообщение…" autocomplete="off" enterkeyhint="send" aria-describedby="composerNote"></textarea>
+          <button class="chat-composer__send" id="sendBtn" type="submit" aria-label="Отправить" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+        </div>
+        <p class="chat-composer__note" id="composerNote"><span>Enter — отправить, Shift+Enter — новая строка.</span><span>Фото, PDF и текст · до 3 файлов, 8 МБ. <a href="/privacy.html#chat-demo">Приватность</a></span></p>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/chat.js"></script>
+</body>
+</html>

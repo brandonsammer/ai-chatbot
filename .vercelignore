@@ -1,0 +1,17 @@
+# Do not upload local tooling, docs or CI config to Vercel.
+.env
+.env.*
+.git/
+.github/
+.vercel/
+node_modules/
+docs/
+test/
+server.js
+package.json
+package-lock.json
+README.md
+README.en.md
+LICENSE
+.gitignore
+.vercelignore

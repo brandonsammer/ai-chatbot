@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Политика конфиденциальности — AI Чат-бот</title>
+  <meta name="description" content="Как AI Чат-бот обращается с данными: в приложении — только выбранный AI-провайдер, в веб-чате — сервер сайта и Gemini API, аналитики нет.">
+  <link rel="canonical" href="/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Чат-бот">
+  <meta property="og:title" content="Политика конфиденциальности — AI Чат-бот">
+  <meta property="og:description" content="В приложении данные уходят только выбранному AI-провайдеру, в веб-чате — серверу сайта и Gemini API. Аналитики нет.">
+  <meta property="og:image" content="/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#07123C">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .legal-page { background: var(--stage); }
+    .legal-page .nav {
+      position: fixed;
+      background: rgba(5, 13, 43, 0.82);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(130%);
+    }
+    .legal-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .legal-back:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.4); }
+    .legal-back .icon { width: 15px; height: 15px; transform: rotate(180deg); }
+    .legal {
+      position: relative;
+      z-index: 7;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: clamp(120px, 16vh, 170px) var(--pad) 80px;
+    }
+    .legal::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 44% 46% at 12% 18%, rgba(61, 107, 255, 0.3) 0%, transparent 70%),
+        radial-gradient(ellipse 36% 40% at 92% 78%, rgba(255, 176, 32, 0.13) 0%, transparent 70%);
+    }
+    .legal h1 {
+      margin: 0 0 24px;
+      font-family: var(--font-d);
+      font-size: clamp(38px, 4.9vw, 58px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+    }
+    .legal__lead {
+      max-width: 60ch;
+      margin: 0 0 16px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(16.5px, 1.45vw, 19px);
+      line-height: 1.62;
+    }
+    .legal__date {
+      margin: 0 0 8px;
+      color: rgba(255, 255, 255, 0.42);
+      font-size: 12.5px;
+    }
+    .legal section {
+      margin-top: 38px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .legal h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-d);
+      font-size: clamp(19px, 1.8vw, 25px);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+    .legal p,
+    .legal li {
+      max-width: 68ch;
+      margin: 0 0 12px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 15.5px;
+      line-height: 1.72;
+    }
+    .legal ul { margin: 0 0 14px; padding-left: 20px; }
+    .legal li { margin-bottom: 7px; }
+    .legal strong { color: rgba(255, 255, 255, 0.9); font-weight: 600; }
+    .legal a { color: var(--honey); text-underline-offset: 3px; }
+    .legal__note {
+      margin-top: 22px;
+      padding: 16px 18px;
+      border: 1px solid rgba(255, 176, 32, 0.28);
+      border-radius: 16px;
+      background: rgba(255, 176, 32, 0.06);
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .legal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px var(--pad) 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.36);
+      font-size: 11.5px;
+    }
+    .legal-foot a { color: rgba(255, 255, 255, 0.56); text-decoration: none; }
+    .legal-foot a:hover { color: var(--white); }
+    @media (max-width: 900px) {
+      .legal { padding-top: 108px; }
+      .legal h1 { font-size: clamp(21px, 6.4vw, 48px); }
+      .legal section { margin-top: 30px; padding-top: 26px; }
+      .legal p, .legal li { font-size: 14.5px; }
+    }
+  </style>
+</head>
+<body class="legal-page">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="AI Чат-бот, на главную">
+      <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4.5 40.5 14v20L24 43.5 7.5 34V14Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="27" rx="7" ry="8.2" fill="currentColor"/>
+        <path d="M17.8 24.2h12.4M17.4 29h13.2" stroke="#07123C" stroke-width="2.1" stroke-linecap="round"/>
+        <ellipse cx="16.6" cy="16.8" rx="6" ry="3.4" transform="rotate(-34 16.6 16.8)" fill="#F6EEDC" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="31.4" cy="16.8" rx="6" ry="3.4" transform="rotate(34 31.4 16.8)" fill="#F6EEDC" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="logo__word">AI Чат-бот</span>
+    </a>
+    <a class="legal-back" href="index.html">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      На главную
+    </a>
+  </header>
+
+  <main class="legal" id="main">
+    <p class="kicker">Документы</p>
+    <h1>Политика конфиденциальности</h1>
+    <p class="legal__lead">Коротко: у приложения нет собственного сервера и аналитики. Скриншот или фото уходят только выбранному AI-провайдеру и только когда ты сам нажимаешь «Спросить». Веб-чат на сайте работает через сервер сайта — подробности в разделе 5.</p>
+    <p class="legal__date">Действует с 7 декабря 2026 года</p>
+
+    <section>
+      <h2>1. Какие данные обрабатывает приложение</h2>
+      <p>AI Чат-бот — приложение для iPhone и расширение Safari. Чтобы ответить на вопрос, приложение обрабатывает то, что ты ему показываешь:</p>
+      <ul>
+        <li>изображение экрана, фото из галереи, кадр с камеры или картинку из буфера обмена;</li>
+        <li>текст вопроса, если ты его написал;</li>
+        <li>настройки AI-провайдера: адрес API, модель и ключ доступа;</li>
+        <li>историю ответов, чтобы ты мог вернуться к ним позже.</li>
+      </ul>
+      <p>Приложение не просит аккаунт, имя, email, номер телефона, геолокацию или доступ к контактам. Оно не собирает рекламные идентификаторы и не использует трекеры.</p>
+    </section>
+
+    <section>
+      <h2>2. Кому передаются изображения и вопросы</h2>
+      <p>Только AI-провайдеру, которого ты выбрал в настройках. Запрос уходит напрямую с устройства в момент нажатия «Спросить» — у проекта нет собственного сервера, который получает или хранит твои изображения и ответы.</p>
+      <p>Выбранный провайдер обрабатывает запрос по своим правилам и политике конфиденциальности. Если ты подключил сторонний сервис, проверь его условия: проект не контролирует, как провайдер хранит данные.</p>
+    </section>
+
+    <section>
+      <h2>3. Что хранится на устройстве</h2>
+      <p>История ответов и настройки хранятся локально на iPhone. Историю можно удалить в приложении: отдельные записи или всю сразу. Удаление приложения удаляет и локальные данные.</p>
+      <p>Изображения и текст вопроса не отправляются разработчику сайта или приложения. В приложении они уходят только AI-провайдеру, которого ты указал. В веб-чате на сайте запрос проходит через сервер сайта — как это работает, описано в разделе 5.</p>
+    </section>
+
+    <section>
+      <h2>4. Сайт и демо</h2>
+      <p>Этот сайт — витрина приложения. Демо на главной использует заранее подготовленные ответы: оно не отправляет запросы в AI-сервисы и не просит API-ключ. На сайте нет форм, регистрации, рекламных пикселей и систем аналитики.</p>
+      <p>Шрифты и изображения загружаются с этого же сайта. Мы не используем сторонние CDN и счётчики.</p>
+    </section>
+
+    <section id="chat-demo">
+      <h2>5. Чат на сайте</h2>
+      <p>Страница <a href="chat">/chat</a> — настоящий AI-чат. Когда ты отправляешь сообщение, текст, фотографии, PDF и текстовые файлы уходят на сервер сайта. Сервер добавляет системную инструкцию и передаёт запрос в Google Gemini API, чтобы модель сгенерировала ответ. Ответ возвращается в браузер и показывается в чате.</p>
+      <p>API-ключ хранится только на сервере в переменных окружения и никогда не попадает в браузер. Сообщения не записываются в базу данных и не сохраняются в логах: в логах остаются только название модели и код ошибки, без твоего текста и вложений.</p>
+      <p>История чата живёт в памяти вкладки и исчезает при обновлении страницы или закрытии вкладки. Для защиты от спама сервер считает запросы по IP-адресу в памяти: счётчики сбрасываются и не образуют базу. Лимиты: 16 сообщений за 10 минут и 250 сообщений в сутки на весь сайт.</p>
+      <p>Google обрабатывает запросы по <a href="https://ai.google.dev/gemini-api/terms" rel="noopener" target="_blank">условиям Gemini API</a>. На бесплатном тарифе Google может использовать запросы для улучшения своих продуктов. Поэтому не отправляй паспортные данные, пароли, чужие секреты и всё, что не готов показать третьим лицам. <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Политика конфиденциальности Google</a>.</p>
+      <p>Поддерживаются фото, PDF до 2,5 МБ и текстовые файлы. Word, Excel и другие офисные форматы пока не разбираются. AI может ошибаться: проверяй важные ответы.</p>
+    </section>
+
+    <section>
+      <h2>6. Твои действия</h2>
+      <p>Ты управляешь данными в приложении: можешь изменить провайдера, удалить историю или стереть приложение вместе с локальными данными. За удаление данных у AI-провайдера отвечает его собственная политика — обратись в поддержку провайдера, если нужно удалить запросы на его стороне.</p>
+      <p>Вопросы по обработке данных можно задать в поддержке приложения после релиза — контакты появятся в описании в App Store.</p>
+    </section>
+
+    <section>
+      <h2>7. Изменения</h2>
+      <p>Если политика изменится, мы обновим эту страницу и дату в начале. Существенные изменения не будут применяться задним числом.</p>
+      <p class="legal__note">AI Чат-бот — помощник, а не источник истины. AI может ошибаться: проверяй важные ответы, особенно в учёбе и работе.</p>
+    </section>
+  </main>
+
+  <footer class="legal-foot">
+    <p>© 2026 AI Чат-бот. Сделано с мёдом и уважением к твоему экрану.</p>
+    <a href="index.html">На главную</a>
+  </footer>
+</body>
+</html>
